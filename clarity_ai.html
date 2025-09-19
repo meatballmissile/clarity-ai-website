@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarity AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #e5e7eb;
+        }
+        .container {
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6b46c1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5a3d9f;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+    <div class="container w-full max-w-4xl bg-gray-800 rounded-3xl shadow-2xl p-6 md:p-12 transform transition-all duration-300 hover:scale-[1.01] overflow-hidden border-2 border-purple-500">
+        <div class="flex flex-col items-center mb-6">
+            <svg class="w-16 h-16 text-purple-400 mb-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2ZM12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4Z" fill="currentColor"/>
+                <path d="M12 6V13.5C12 14.3284 11.3284 15 10.5 15C9.67157 15 9 14.3284 9 13.5V11.5C9 10.6716 9.67157 10 10.5 10C11.3284 10 12 10.6716 12 11.5V12C12 12.5523 11.5523 13 11 13C10.4477 13 10 12.5523 10 12V11.5C10 10.9477 10.4477 10.5 11 10.5H12V6Z" fill="currentColor"/>
+                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" fill="currentColor"/>
+            </svg>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-center text-white mb-2">Clarity AI</h1>
+        </div>
+        
+        <p class="text-md md:text-lg text-center text-gray-400 mb-10">Quickly and easily summarize any document with the power of AI.</p>
+        
+        <div class="space-y-8">
+            <div class="p-6 md:p-8 bg-gray-900 border-4 border-dashed border-purple-600 rounded-2xl shadow-inner flex flex-col items-center justify-center space-y-4">
+                <p class="text-sm md:text-base text-gray-300 font-medium text-center">
+                    <strong>How it works:</strong>
+                    Simply upload a text file (.txt) or a PDF of your document below. Our AI will provide a concise summary.
+                </p>
+                <label for="fileInput" class="w-full max-w-sm flex items-center justify-center px-6 py-3 bg-purple-600 text-white border-2 border-purple-400 rounded-full font-semibold cursor-pointer shadow-lg hover:bg-purple-700 transition-transform duration-200 transform hover:scale-105">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                    Choose Document
+                </label>
+                <input type="file" id="fileInput" class="hidden" accept=".txt, .pdf">
+                <button id="analyzeButton" class="w-full max-w-sm px-6 py-3 bg-gray-600 text-gray-300 font-bold rounded-full shadow-md cursor-not-allowed transition-all duration-200 focus:outline-none" disabled>
+                    Summarize
+                </button>
+            </div>
+
+            <div id="loading" class="mt-8 hidden">
+                <div class="flex items-center justify-center">
+                    <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-b-4 border-purple-500"></div>
+                    <span class="ml-4 text-purple-400 font-semibold text-lg">Summarizing...</span>
+                </div>
+            </div>
+
+            <div id="results" class="space-y-8 hidden">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-100 mb-4 flex items-center">
+                        <svg class="w-6 h-6 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                        Summary
+                    </h2>
+                    <div id="summaryContent" class="p-6 bg-gray-700 rounded-lg shadow-md text-gray-300 leading-relaxed border border-gray-600"></div>
+                </div>
+            </div>
+            
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold text-gray-100 mt-10 text-center">Get More from Clarity AI</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Panel 1: Premium Features -->
+                    <div class="flex flex-col items-center p-6 bg-gray-900 rounded-lg shadow-xl border border-purple-600">
+                        <svg class="w-12 h-12 text-purple-400 mb-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17.07A8 8 0 0110 18a8 8 0 01-2.93-.93L2 17l4-4 4 4 4-4 4 4-5.07.07z"></path></svg>
+                        <h3 class="text-xl font-semibold text-white text-center mb-2">Unlock Premium Features</h3>
+                        <p class="text-center text-gray-400 text-sm mb-4">Get unlimited summaries, AI chat, and document editing tools with our Pro Plan.</p>
+                        <button class="px-6 py-2 bg-purple-600 text-white font-bold rounded-full shadow-md hover:bg-purple-700 transition-transform duration-200 transform hover:scale-105">
+                            Learn More
+                        </button>
+                    </div>
+
+                    <!-- Panel 2: API Integration -->
+                    <div class="flex flex-col items-center p-6 bg-gray-900 rounded-lg shadow-xl border border-purple-600">
+                        <svg class="w-12 h-12 text-purple-400 mb-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12 1.586l-4 4A1 1 0 007 7.586V15a1 1 0 001 1h5a1 1 0 001-1v-8.414a1 1 0 00-.293-.707l-4-4a1 1 0 00-1.414 0zM8 15v-7.414L10.586 9l-2.586 2.586V15z" clip-rule="evenodd"></path></svg>
+                        <h3 class="text-xl font-semibold text-white text-center mb-2">Integrate our API</h3>
+                        <p class="text-center text-gray-400 text-sm mb-4">Bring Clarity AI's power to your own apps and workflows with our developer-friendly API.</p>
+                        <button class="px-6 py-2 bg-purple-600 text-white font-bold rounded-full shadow-md hover:bg-purple-700 transition-transform duration-200 transform hover:scale-105">
+                            Learn More
+                        </button>
+                    </div>
+
+                    <!-- Panel 3: Business Solutions -->
+                    <div class="flex flex-col items-center p-6 bg-gray-900 rounded-lg shadow-xl border border-purple-600">
+                        <svg class="w-12 h-12 text-purple-400 mb-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                        <h3 class="text-xl font-semibold text-white text-center mb-2">Business Solutions</h3>
+                        <p class="text-center text-gray-400 text-sm mb-4">Streamline your team's document analysis with a custom, secure enterprise plan tailored to your needs.</p>
+                        <button class="px-6 py-2 bg-purple-600 text-white font-bold rounded-full shadow-md hover:bg-purple-700 transition-transform duration-200 transform hover:scale-105">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- About Us Section -->
+            <div class="space-y-4 text-center mt-10">
+                <h2 class="text-2xl font-bold text-gray-100">About Us</h2>
+                <p class="text-sm md:text-base text-gray-400 leading-relaxed">
+                    Clarity AI was created with a simple mission: to make information more accessible and easier to understand. In a world of complex documents and overwhelming text, our tool provides a clear and concise summary powered by the latest advancements in AI. We believe that everyone should have the power to quickly grasp the core of any document without getting lost in the details.
+                </p>
+                <p class="text-sm text-gray-500 mt-4">Made with <span class="text-red-500">♥</span> by Vintech</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fileInput = document.getElementById('fileInput');
+            const analyzeButton = document.getElementById('analyzeButton');
+            const loadingIndicator = document.getElementById('loading');
+            const resultsDiv = document.getElementById('results');
+            const summaryContent = document.getElementById('summaryContent');
+
+            // NOTE: The API key is provided at runtime. Do not hardcode it here.
+            const apiKey = "";
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent";
+
+            fileInput.addEventListener('change', () => {
+                analyzeButton.disabled = !fileInput.files.length;
+                if (fileInput.files.length) {
+                    analyzeButton.classList.remove('bg-gray-600', 'text-gray-300', 'cursor-not-allowed');
+                    analyzeButton.classList.add('bg-purple-600', 'text-white', 'hover:bg-purple-700', 'cursor-pointer');
+                } else {
+                    analyzeButton.classList.remove('bg-purple-600', 'text-white', 'hover:bg-purple-700', 'cursor-pointer');
+                    analyzeButton.classList.add('bg-gray-600', 'text-gray-300', 'cursor-not-allowed');
+                }
+            });
+
+            analyzeButton.addEventListener('click', async () => {
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                loadingIndicator.classList.remove('hidden');
+                resultsDiv.classList.add('hidden');
+
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const documentText = e.target.result;
+
+                    const userPrompt = `
+                    Summarize the following text in a concise and easy-to-understand way.
+                    
+                    Here is the document text:
+                    ---
+                    ${documentText}
+                    ---
+                    `;
+
+                    try {
+                        const payload = {
+                            contents: [{
+                                parts: [{
+                                    text: userPrompt
+                                }]
+                            }]
+                        };
+                        
+                        const response = await fetch(`${apiUrl}?key=${apiKey}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`API call failed with status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const summaryText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                        displayResults(summaryText);
+                        resultsDiv.classList.remove('hidden');
+
+                    } catch (error) {
+                        console.error("Error during summarization:", error);
+                        summaryContent.innerHTML = `<p class="text-red-400 font-medium">An error occurred during summarization. Please try again or check the console for details.</p>`;
+                        resultsDiv.classList.remove('hidden');
+                    } finally {
+                        loadingIndicator.classList.add('hidden');
+                    }
+                };
+
+                if (file.type === "application/pdf") {
+                    loadingIndicator.classList.add('hidden');
+                    resultsDiv.classList.remove('hidden');
+                    summaryContent.innerHTML = `<p class="text-red-400 font-medium">PDF parsing is not yet implemented in this prototype. Please upload a .txt file.</p>`;
+                    return;
+                }
+                
+                reader.readAsText(file);
+            });
+
+            function displayResults(summaryText) {
+                summaryContent.innerHTML = '';
+                summaryContent.innerHTML = `<p>${summaryText}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
